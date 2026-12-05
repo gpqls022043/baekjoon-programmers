@@ -77,13 +77,13 @@ public class Main {
         else if (arr[mid] > target) {
 
             end = mid - 1;
-            mid = mid - (end - start) / 2;
+            mid = (start + end) / 2;
 
             return binary_search(arr, target, start, mid, end);
         } else if (arr[mid] < target) {
 
             start = mid + 1;
-            mid = mid + (end - start) / 2;
+            mid = (start + end) / 2;
 
             return binary_search(arr, target, start, mid, end);
         } else return false;
