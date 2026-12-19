@@ -17,29 +17,27 @@ public class Main {
 
         int n = sc.nextInt();
         int k = sc.nextInt();
-        int cnt = 0;
-        queue = new int[n];
-        rear = -1;
-        front = -1;
+        queue = new int[n + 1];
+        rear = 0;
+        front = 0;
 
         for (int i = 0; i < n; i++) {
-            queue[i] = i + 1;
+            queue[++rear] = i + 1;
         }
 
-        while (cnt != n) {
+        while (rear != front) {
 
-            for (int i = 0; i < k; i++) {
-                front = (front + 1) % n;
+            for (int i = 0; i < k - 1; i++) {
+                rear = (rear + 1) % (n + 1);
+                front = (front + 1) % (n + 1);
 
-                while (queue[front] == 0) {
-                    front = (front + 1) % n;
-                }
+                queue[rear] = queue[front];
             }
+
+            front = (front + 1) % (n + 1);
 
             sb.append(queue[front]);
             sb.append(", ");
-            queue[front] = 0;
-            cnt++;
 
         }
 
